@@ -1,0 +1,53 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"StorageFactory.sol": "SimpleStorage2"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"SimpleStorage.sol": {
+			"keccak256": "0x777380c9244702e7349e80bbee291f71954df2ba8ab9580b56c2874bbc22228c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://61db6bf1e57813530988ef8122c1c717becfb9a9f21502fe1758050c7f85fa88",
+				"dweb:/ipfs/QmcYGCpBcZXD9eeNV1GSaWZsuimJyJ1XwM7JP7M3NCXYSs"
+			]
+		},
+		"StorageFactory.sol": {
+			"keccak256": "0x9ad197c2bb8876664224766e282e47b3b8cd06e425a7b07b3a444a159ba360be",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://15f5a53340a8968e1eab6ebd66d68b3d861735c010bf068477d17242be946570",
+				"dweb:/ipfs/Qma1G6mJYMnkiWEuDVGEbmMtHoFtpfQV6rsUKPgZee6gHX"
+			]
+		}
+	},
+	"version": 1
+}

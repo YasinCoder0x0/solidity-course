@@ -1,0 +1,28 @@
+{
+  "StorageFactory.sol": {
+    "./SimpleStorage.sol": "SimpleStorage.sol",
+    "__sources__": {
+      "StorageFactory.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.18;\r\n\r\nimport { SimpleStorage } from \"./SimpleStorage.sol\";\r\n\r\ncontract StorageFactory {\r\n\r\n    // uint256 public favoriteNumber\r\n    // type visibility name\r\n    SimpleStorage[] public listOfSimpleStorageContracts;\r\n\r\n    function createSimpleStorageContract () public {\r\n        SimpleStorage newSimpleStorageContract = new SimpleStorage();\r\n        listOfSimpleStorageContracts.push(newSimpleStorageContract);\r\n    }\r\n\r\n    function sfStore (uint256 _simpleStorageIndex, uint256 newSimpleStorageNumber) public {\r\n        // Address\r\n        // ABI - Application Binary Interface\r\n        SimpleStorage mySimpleStorage = listOfSimpleStorageContracts[_simpleStorageIndex];\r\n        mySimpleStorage.store(newSimpleStorageNumber);\r\n    }\r\n\r\n    function sfGet (uint256 _simpleStorageIndex) public view returns (uint256) {\r\n        SimpleStorage mySimpleStorage = listOfSimpleStorageContracts[_simpleStorageIndex];\r\n        return mySimpleStorage.retrieve();\r\n    }\r\n}\r\n\r\n\r\n// ######## storage memory calldata ########\r\n// contract Demo {\r\n\r\n//     uint[] public numbers;\r\n\r\n//     function add(uint[] calldata input) external {\r\n\r\n//         uint[] memory temp = input;\r\n\r\n//         temp[0] = 999;\r\n\r\n//         numbers = temp;\r\n//     }\r\n// }",
+        "file": "StorageFactory.sol"
+      },
+      "SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    // Basic Types: boolean, uint, int, address, bytes\r\n    uint256 myFavoriteNumber;\r\n\r\n    // uint256[] listOfFavoriteNumbers;\r\n\r\n    struct Person{\r\n        uint256 favoriteNumber;\r\n        string name;\r\n    }\r\n\r\n    // Dynamic array\r\n    Person[] public listOfPeople;\r\n\r\n    mapping( string => uint256) public nameToFavoriteNumber;\r\n\r\n    // Person public yasin = Person({ favoriteNumber: 23, name: \"Yasin\"});\r\n    // Person public usman = Person({ favoriteNumber: 46, name: \"Usman\"});\r\n    // Person public Khalil = Person({ favoriteNumber: 92, name: \"Khalil\"});\r\n\r\n    function store(uint256 _favoriteNumber) public virtual  {\r\n        myFavoriteNumber = _favoriteNumber;\r\n    }\r\n\r\n    function retrieve() public view returns (uint256) {\r\n        return myFavoriteNumber;\r\n    }\r\n\r\n    // Call data, memory, storage\r\n    function addPerson(string memory _name, uint256 _favoriteNumber) public {\r\n        listOfPeople.push(Person(_favoriteNumber, _name));\r\n        // mapping is storage by default\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n    }\r\n}",
+        "file": "SimpleStorage.sol"
+      }
+    }
+  },
+  "AddFiveStorage.sol": {
+    "./SimpleStorage.sol": "SimpleStorage.sol",
+    "__sources__": {
+      "AddFiveStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.18;\r\n\r\nimport { SimpleStorage } from \"./SimpleStorage.sol\";\r\n\r\ncontract AddFiveStorage is SimpleStorage {\r\n    // + 5\r\n    // overrides\r\n    // virtual override\r\n    function store(uint256 _newNumber) public override  {\r\n        myFavoriteNumber = _newNumber + 5;\r\n    }\r\n}",
+        "file": "AddFiveStorage.sol"
+      },
+      "SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    // Basic Types: boolean, uint, int, address, bytes\r\n    uint256 myFavoriteNumber;\r\n\r\n    // uint256[] listOfFavoriteNumbers;\r\n\r\n    struct Person{\r\n        uint256 favoriteNumber;\r\n        string name;\r\n    }\r\n\r\n    // Dynamic array\r\n    Person[] public listOfPeople;\r\n\r\n    mapping( string => uint256) public nameToFavoriteNumber;\r\n\r\n    // Person public yasin = Person({ favoriteNumber: 23, name: \"Yasin\"});\r\n    // Person public usman = Person({ favoriteNumber: 46, name: \"Usman\"});\r\n    // Person public Khalil = Person({ favoriteNumber: 92, name: \"Khalil\"});\r\n\r\n    function store(uint256 _favoriteNumber) public virtual  {\r\n        myFavoriteNumber = _favoriteNumber;\r\n    }\r\n\r\n    function retrieve() public view returns (uint256) {\r\n        return myFavoriteNumber;\r\n    }\r\n\r\n    // Call data, memory, storage\r\n    function addPerson(string memory _name, uint256 _favoriteNumber) public {\r\n        listOfPeople.push(Person(_favoriteNumber, _name));\r\n        // mapping is storage by default\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n    }\r\n}",
+        "file": "SimpleStorage.sol"
+      }
+    }
+  }
+}
